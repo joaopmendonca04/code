@@ -5,6 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Acompanhar | Participação Cidadã — Açores</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .mapa-acores { max-height: 430px; }
+        .mapa-zona { fill: #78909f; font-size: 13px; font-weight: 800; letter-spacing: 2px; text-anchor: middle; opacity: .8; }
+        .ilha-mapa { cursor: pointer; outline: none; }
+        .ilha-forma { fill: #ffffff; stroke: #7693a5; stroke-width: 3; stroke-linejoin: round; filter: url(#sombraIlha); transition: fill .18s ease, stroke .18s ease, transform .18s ease; }
+        .ilha-mapa:hover .ilha-forma, .ilha-mapa:focus .ilha-forma { fill: #c9e8e5; stroke: #147d78; stroke-width: 4; }
+        .ilha-mapa.selecionada .ilha-forma { fill: #0f766e; stroke: #115e59; stroke-width: 4; }
+        .ilha-mapa.selecionada .ilha-label, .ilha-mapa.selecionada .ilha-contagem { fill: #0f4c49; }
+        .ilha-label { fill: #243746; font-size: 17px; font-weight: 800; text-anchor: middle; pointer-events: none; }
+        .ilha-contagem { fill: #527080; font-size: 13px; font-weight: 700; text-anchor: middle; pointer-events: none; }
+        @media (max-width: 640px) { .mapa-zona { font-size: 17px; } .ilha-label { font-size: 19px; } .ilha-contagem { font-size: 16px; } }
+    </style>
 </head>
 <body class="bg-gray-50 text-gray-800">
 
@@ -53,34 +65,121 @@
             <!-- Resumo Dinâmico da Composição -->
             <section id="resumoComposicao" class="mb-8 bg-white rounded-2xl shadow-sm border border-gray-100 p-6"></section>
 
-            <!-- Filtros -->
-            <div class="flex flex-col sm:flex-row justify-center gap-4 mb-8">
-                <select id="filtroPartido" class="p-2.5 border border-gray-200 rounded-xl shadow-xs bg-white text-sm" onchange="filtrarDeputados()">
-                    <option value="">Todos os Partidos</option>
-                    <option value="PSD">PSD</option>
-                    <option value="PS">PS</option>
-                    <option value="CH">CHEGA</option>
-                    <option value="CDS-PP">CDS-PP</option>
-                    <option value="IL">IL</option>
-                    <option value="BE">BE</option>
-                    <option value="PAN">PAN</option>
-                    <option value="PPM">PPM</option>
-                </select>
+            <!-- Mapa interativo e filtros dos deputados -->
+            <section class="mb-8 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.7fr)_minmax(260px,.8fr)]">
+                <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                    <div class="flex flex-col gap-2 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-[.16em] text-teal-700">Explorar por território</p>
+                            <h2 class="mt-1 text-lg font-bold text-slate-900">Seleciona uma ilha</h2>
+                        </div>
+                        <button id="limparFiltroIlha" type="button" onclick="limparFiltroIlha()" class="self-start rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 sm:self-auto">Ver todas as ilhas</button>
+                    </div>
+                    <div class="mapa-acores-wrap px-3 py-4 sm:px-5">
+                        <svg id="mapaAcores" class="mapa-acores mx-auto w-full" viewBox="0 0 1000 470" role="group" aria-label="Mapa interativo das nove ilhas dos Açores. Seleciona uma ilha para filtrar os deputados.">
+                            <defs>
+                                <linearGradient id="marAcores" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#f4f9fc" />
+                                    <stop offset="100%" stop-color="#e8f2f7" />
+                                </linearGradient>
+                                <filter id="sombraIlha" x="-30%" y="-30%" width="160%" height="160%">
+                                    <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#27465b" flood-opacity=".13" />
+                                </filter>
+                            </defs>
+                            <rect x="5" y="5" width="990" height="460" rx="22" fill="url(#marAcores)" />
+                            <path d="M35 100 C190 55 280 90 390 70 S650 60 800 100 S930 140 970 115" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="5 10" opacity=".8" />
+                            <path d="M40 390 C180 345 280 390 430 365 S700 350 950 400" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="5 10" opacity=".8" />
+                            <text x="115" y="425" class="mapa-zona">GRUPO OCIDENTAL</text>
+                            <text x="500" y="425" class="mapa-zona">GRUPO CENTRAL</text>
+                            <text x="845" y="425" class="mapa-zona">GRUPO ORIENTAL</text>
 
-                <select id="filtroCirculo" class="p-2.5 border border-gray-200 rounded-xl shadow-xs bg-white text-sm" onchange="filtrarDeputados()">
-                    <option value="">Todas as Ilhas / Círculos</option>
-                    <option value="São Miguel">São Miguel</option>
-                    <option value="Terceira">Terceira</option>
-                    <option value="Pico">Pico</option>
-                    <option value="Faial">Faial</option>
-                    <option value="São Jorge">São Jorge</option>
-                    <option value="Santa Maria">Santa Maria</option>
-                    <option value="Graciosa">Graciosa</option>
-                    <option value="Flores">Flores</option>
-                    <option value="Corvo">Corvo</option>
-                    <option value="Compensação">Círculo de Compensação</option>
-                </select>
-            </div>
+                            <g class="ilha-mapa" data-ilha="Corvo" role="button" tabindex="0" aria-label="Selecionar ilha do Corvo" aria-pressed="false" onclick="selecionarIlha('Corvo')" onkeydown="ativarIlhaPorTeclado(event, 'Corvo')">
+                                <title>Corvo</title>
+                                <path class="ilha-forma" d="M158 95 C172 91 187 101 188 117 C190 133 178 146 162 145 C147 144 137 133 139 118 C141 106 147 98 158 95 Z" />
+                                <text class="ilha-label" x="164" y="167">Corvo</text><text class="ilha-contagem" id="contagem-corvo" x="164" y="185">0</text>
+                            </g>
+                            <g class="ilha-mapa" data-ilha="Flores" role="button" tabindex="0" aria-label="Selecionar ilha das Flores" aria-pressed="false" onclick="selecionarIlha('Flores')" onkeydown="ativarIlhaPorTeclado(event, 'Flores')">
+                                <title>Flores</title>
+                                <path class="ilha-forma" d="M104 214 C113 194 132 184 149 194 L160 213 L153 233 L164 252 L151 275 L142 296 L121 292 L112 274 L98 258 L91 237 Z" />
+                                <text class="ilha-label" x="128" y="321">Flores</text><text class="ilha-contagem" id="contagem-flores" x="128" y="339">0</text>
+                            </g>
+                            <g class="ilha-mapa" data-ilha="Graciosa" role="button" tabindex="0" aria-label="Selecionar ilha da Graciosa" aria-pressed="false" onclick="selecionarIlha('Graciosa')" onkeydown="ativarIlhaPorTeclado(event, 'Graciosa')">
+                                <title>Graciosa</title>
+                                <path class="ilha-forma" d="M365 139 C379 129 404 130 418 141 L424 154 L414 168 L390 173 L370 163 L360 151 Z" />
+                                <text class="ilha-label" x="393" y="198">Graciosa</text><text class="ilha-contagem" id="contagem-graciosa" x="393" y="216">0</text>
+                            </g>
+                            <g class="ilha-mapa" data-ilha="Terceira" role="button" tabindex="0" aria-label="Selecionar ilha Terceira" aria-pressed="false" onclick="selecionarIlha('Terceira')" onkeydown="ativarIlhaPorTeclado(event, 'Terceira')">
+                                <title>Terceira</title>
+                                <path class="ilha-forma" d="M462 178 C477 163 498 162 516 169 L538 176 L547 191 L534 208 L515 216 L494 211 L477 218 L460 205 L452 191 Z" />
+                                <text class="ilha-label" x="500" y="243">Terceira</text><text class="ilha-contagem" id="contagem-terceira" x="500" y="261">0</text>
+                            </g>
+                            <g class="ilha-mapa" data-ilha="São Jorge" role="button" tabindex="0" aria-label="Selecionar ilha de São Jorge" aria-pressed="false" onclick="selecionarIlha('São Jorge')" onkeydown="ativarIlhaPorTeclado(event, 'São Jorge')">
+                                <title>São Jorge</title>
+                                <path class="ilha-forma" d="M575 246 C598 236 626 236 651 241 L685 247 L700 255 L681 263 L650 260 L621 266 L592 260 L570 255 Z" />
+                                <text class="ilha-label" x="636" y="291">São Jorge</text><text class="ilha-contagem" id="contagem-sao-jorge" x="636" y="309">0</text>
+                            </g>
+                            <g class="ilha-mapa" data-ilha="Faial" role="button" tabindex="0" aria-label="Selecionar ilha do Faial" aria-pressed="false" onclick="selecionarIlha('Faial')" onkeydown="ativarIlhaPorTeclado(event, 'Faial')">
+                                <title>Faial</title>
+                                <path class="ilha-forma" d="M491 292 C499 278 515 272 530 279 L542 291 L537 308 L524 319 L506 316 L494 306 Z" />
+                                <text class="ilha-label" x="517" y="343">Faial</text><text class="ilha-contagem" id="contagem-faial" x="517" y="361">0</text>
+                            </g>
+                            <g class="ilha-mapa" data-ilha="Pico" role="button" tabindex="0" aria-label="Selecionar ilha do Pico" aria-pressed="false" onclick="selecionarIlha('Pico')" onkeydown="ativarIlhaPorTeclado(event, 'Pico')">
+                                <title>Pico</title>
+                                <path class="ilha-forma" d="M570 326 C594 312 625 309 655 315 L690 323 L718 332 L711 344 L678 348 L648 343 L615 350 L587 343 L566 337 Z" />
+                                <text class="ilha-label" x="645" y="375">Pico</text><text class="ilha-contagem" id="contagem-pico" x="645" y="393">0</text>
+                            </g>
+                            <g class="ilha-mapa" data-ilha="São Miguel" role="button" tabindex="0" aria-label="Selecionar ilha de São Miguel" aria-pressed="false" onclick="selecionarIlha('São Miguel')" onkeydown="ativarIlhaPorTeclado(event, 'São Miguel')">
+                                <title>São Miguel</title>
+                                <path class="ilha-forma" d="M772 217 C794 204 823 204 850 211 L882 222 L902 239 L895 254 L870 261 L842 255 L814 268 L789 261 L769 244 Z" />
+                                <text class="ilha-label" x="835" y="291">São Miguel</text><text class="ilha-contagem" id="contagem-sao-miguel" x="835" y="309">0</text>
+                            </g>
+                            <g class="ilha-mapa" data-ilha="Santa Maria" role="button" tabindex="0" aria-label="Selecionar ilha de Santa Maria" aria-pressed="false" onclick="selecionarIlha('Santa Maria')" onkeydown="ativarIlhaPorTeclado(event, 'Santa Maria')">
+                                <title>Santa Maria</title>
+                                <path class="ilha-forma" d="M883 337 C898 324 919 326 937 337 L946 350 L937 364 L917 369 L896 363 L882 351 Z" />
+                                <text class="ilha-label" x="915" y="394">Santa Maria</text><text class="ilha-contagem" id="contagem-santa-maria" x="915" y="412">0</text>
+                            </g>
+                        </svg>
+                        <div class="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-slate-500">
+                            <span class="inline-flex items-center gap-2"><span class="h-3 w-3 rounded-sm border border-teal-700 bg-teal-600"></span> Ilha selecionada</span>
+                            <span class="inline-flex items-center gap-2"><span class="h-3 w-3 rounded-sm border border-slate-300 bg-white"></span> Selecionar ilha</span>
+                            <span>Os números indicam deputados associados a cada círculo.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-[.16em] text-teal-700">Refinar resultados</p>
+                        <h2 class="mt-1 text-lg font-bold text-slate-900">Filtros</h2>
+                        <p id="resumoFiltroIlha" class="mt-1 text-sm text-slate-500" aria-live="polite">A mostrar deputados de todas as ilhas.</p>
+                    </div>
+                    <label for="filtroPartido" class="text-sm font-semibold text-slate-700">Partido</label>
+                    <select id="filtroPartido" class="w-full rounded-xl border border-slate-200 bg-white p-3 text-sm shadow-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-100" onchange="filtrarDeputados()">
+                        <option value="">Todos os partidos</option>
+                        <option value="PSD">PSD</option>
+                        <option value="PS">PS</option>
+                        <option value="CH">CHEGA</option>
+                        <option value="CDS-PP">CDS-PP</option>
+                        <option value="IL">IL</option>
+                        <option value="BE">BE</option>
+                        <option value="PAN">PAN</option>
+                        <option value="PPM">PPM</option>
+                    </select>
+                    <div class="border-t border-slate-100 pt-4">
+                        <label for="filtroCompensacao" class="text-sm font-semibold text-slate-700">Círculo especial</label>
+                        <select id="filtroCompensacao" class="mt-2 w-full rounded-xl border border-slate-200 bg-white p-3 text-sm shadow-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-100" onchange="selecionarCompensacao()">
+                            <option value="">Todos os círculos</option>
+                            <option value="compensacao">Círculo de Compensação</option>
+                        </select>
+                        <p class="mt-2 text-xs leading-5 text-slate-500">O Círculo de Compensação é apresentado separadamente por não corresponder a uma ilha específica.</p>
+                    </div>
+                    <div class="mt-auto rounded-xl bg-slate-50 p-3">
+                        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Resultado do filtro</p>
+                        <p class="mt-1 text-2xl font-extrabold text-slate-900" id="totalDeputadosFiltrados">—</p>
+                        <p class="text-xs text-slate-500">deputados encontrados</p>
+                    </div>
+                </aside>
+            </section>
 
             <!-- Grelha de Deputados -->
             <div id="grelhaDeputados" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
@@ -110,6 +209,7 @@
         let abaAtiva = "historico";
         let paginaAtiva = "deputados";
         let comissaoSelecionadaKey = null;
+        let ilhaSelecionada = "";
 
         const coresPartidos = {
             "PSD": "bg-orange-100 text-orange-800 border border-orange-200",
@@ -149,7 +249,8 @@
                 deputados = await response.json();
                 listaAtual = deputados;
                 renderizarResumo(deputados);
-                renderizarDeputados(listaAtual);
+                atualizarMapaIlhas();
+                filtrarDeputados();
             } catch (error) {
                 console.error("Erro ao carregar o ficheiro JSON:", error);
                 document.getElementById("grelhaDeputados").innerHTML =
@@ -456,17 +557,100 @@
             renderizarDeputados(listaAtual);
         }
 
+        const ilhasAcores = ["Corvo", "Flores", "Graciosa", "Terceira", "São Jorge", "Faial", "Pico", "São Miguel", "Santa Maria"];
+
+        function textoNormalizado(texto) {
+            return (texto || "")
+                .toString()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .toLowerCase()
+                .trim();
+        }
+
+        function obterIlhaDoCirculo(circulo) {
+            const valor = textoNormalizado(circulo);
+            if (!valor) return "";
+            if (valor.includes("compensacao")) return "compensacao";
+
+            // Aceita tanto "São Miguel" como "Círculo Eleitoral de São Miguel".
+            return ilhasAcores.find(ilha => valor.includes(textoNormalizado(ilha))) || "";
+        }
+
+        function atualizarMapaIlhas() {
+            ilhasAcores.forEach(ilha => {
+                const total = deputados.filter(dep => obterIlhaDoCirculo(dep.circulo) === ilha).length;
+                const slugIlha = textoNormalizado(ilha).replace(/\s+/g, "-");
+                const contador = document.getElementById(`contagem-${slugIlha}`);
+                if (contador) contador.textContent = total;
+                const grupo = document.querySelector(`.ilha-mapa[data-ilha="${ilha}"]`);
+                if (grupo) grupo.setAttribute("aria-label", `Selecionar ${ilha}: ${total} deputado(s)`);
+            });
+            atualizarEstadoMapa();
+        }
+
+        function selecionarIlha(ilha) {
+            ilhaSelecionada = ilhaSelecionada === ilha ? "" : ilha;
+            document.getElementById("filtroCompensacao").value = "";
+            atualizarEstadoMapa();
+            filtrarDeputados();
+        }
+
+        function ativarIlhaPorTeclado(event, ilha) {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                selecionarIlha(ilha);
+            }
+        }
+
+        function selecionarCompensacao() {
+            ilhaSelecionada = "";
+            atualizarEstadoMapa();
+            filtrarDeputados();
+        }
+
+        function limparFiltroIlha() {
+            ilhaSelecionada = "";
+            document.getElementById("filtroCompensacao").value = "";
+            atualizarEstadoMapa();
+            filtrarDeputados();
+        }
+
+        function atualizarEstadoMapa() {
+            document.querySelectorAll(".ilha-mapa").forEach(grupo => {
+                const selecionada = grupo.dataset.ilha === ilhaSelecionada;
+                grupo.classList.toggle("selecionada", selecionada);
+                grupo.setAttribute("aria-pressed", selecionada ? "true" : "false");
+            });
+
+            const resumo = document.getElementById("resumoFiltroIlha");
+            if (resumo) {
+                resumo.textContent = ilhaSelecionada
+                    ? `A mostrar deputados do círculo de ${ilhaSelecionada}.`
+                    : (document.getElementById("filtroCompensacao")?.value === "compensacao"
+                        ? "A mostrar deputados do Círculo de Compensação."
+                        : "A mostrar deputados de todas as ilhas.");
+            }
+        }
+
         function filtrarDeputados() {
             deputadoSelecionadoId = null;
             const partidoSelecionado = document.getElementById("filtroPartido").value;
-            const circuloSelecionado = document.getElementById("filtroCirculo").value;
+            const compensacaoSelecionada = document.getElementById("filtroCompensacao").value === "compensacao";
 
             listaAtual = deputados.filter(dep => {
-                const matchPartido = partidoSelecionado === "" || dep.partido === partidoSelecionado;
-                const matchCirculo = circuloSelecionado === "" || dep.circulo === circuloSelecionado;
-                return matchPartido && matchCirculo;
+                const partido = (dep.partido || "").trim();
+                const circulo = obterIlhaDoCirculo(dep.circulo);
+                const matchPartido = partidoSelecionado === "" || partido === partidoSelecionado;
+                const matchIlha = ilhaSelecionada === "" || circulo === ilhaSelecionada;
+                const matchCompensacao = !compensacaoSelecionada || circulo === "compensacao";
+                const excluirCompensacaoQuandoIlha = !ilhaSelecionada || circulo !== "compensacao";
+                return matchPartido && matchIlha && matchCompensacao && excluirCompensacaoQuandoIlha;
             });
 
+            const total = document.getElementById("totalDeputadosFiltrados");
+            if (total) total.textContent = listaAtual.length;
+            atualizarEstadoMapa();
             renderizarDeputados(listaAtual);
         }
 

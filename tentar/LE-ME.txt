@@ -1,0 +1,80 @@
+ESTRUTURA DO PROJETO — PARTICIPAÇÃO CIDADÃ AÇORES
+
+Ficheiros incluídos:
+- index.html                       Página inicial da plataforma
+- acompanhar/index.html            Deputados e Comissões (código recuperado)
+- participar/index.html            Entrada da área Participar
+- participar/perguntas.html        Funcionalidade Perguntas aos Deputados
+- participar/perguntas.js          Lógica do protótipo (submissão, apoios e filtros)
+- participar/NOTAS-IMPLEMENTACAO.md Limitações do protótipo e requisitos para produção
+- participar/foruns/index.html       Explorar e filtrar fóruns
+- participar/foruns/detalhe.html     Página individual de debate
+- participar/foruns/resultados.html  Síntese demonstrativa de fórum encerrado
+- participar/foruns/data.js         Dados de exemplo e persistência local
+- participar/foruns/lista.js        Filtros, cartões e sugestões de temas
+- participar/foruns/detalhe.js      Contributos, respostas e reações
+- participar/foruns/resultados.js   Cálculo de indicadores e síntese
+
+DADOS DOS DEPUTADOS:
+A página acompanhar/index.html e a área participar/perguntas.html procuram o ficheiro
+"deputados.json" na pasta principal do projeto. Copia para aí o teu ficheiro atual.
+
+Estrutura esperada:
+plataforma-acores/
+  index.html
+  deputados.json
+  acompanhar/
+    index.html
+  participar/
+    index.html
+    perguntas.html
+    perguntas.js
+    NOTAS-IMPLEMENTACAO.md
+    foruns/
+      index.html
+      detalhe.html
+      resultados.html
+      data.js
+      lista.js
+      detalhe.js
+      resultados.js
+
+PARA TESTAR:
+1. Extrai o ZIP e abre a pasta "plataforma-acores" no Visual Studio Code.
+2. Copia o teu "deputados.json" para a pasta principal, ao lado do index.html.
+3. Inicia o Live Server a partir do index.html principal.
+4. Abre Participar > Perguntas aos deputados ou Participar > Fóruns de discussão.
+5. Sem deputados.json, a página usa quatro deputados fictícios para demonstração e mostra um aviso.
+
+NOTA IMPORTANTE:
+Esta versão é um protótipo de frontend. As perguntas e os apoios ficam no localStorage do
+navegador e não são partilhados entre cidadãos. Não existe autenticação, moderação por equipa,
+validação de identidade nem envio real aos deputados. Não deve ser publicada como serviço
+real de votação/participação antes de ligar um backend e uma base de dados.
+
+
+FÓRUNS DE DISCUSSÃO:
+- A partir de participar/index.html, abre "Fóruns de discussão".
+- A listagem permite pesquisar e filtrar por estado, tema e ilha.
+- Cada fórum tem uma página individual com contributos classificados, respostas e reações.
+- Os fóruns encerrados apresentam uma síntese descritiva com contagens por tipo e ilha.
+- O formulário "Sugerir um tema" guarda sugestões apenas no navegador.
+- Os temas, comentários e reações iniciais são dados demonstrativos e não representam opiniões reais.
+- As reações, respostas, contributos e sugestões são guardados no localStorage deste navegador; não são partilhados com outros utilizadores.
+
+LIMITAÇÕES ANTES DE PUBLICAÇÃO:
+É necessário backend e base de dados para contas de utilizador, identidade única, partilha de conteúdos, moderação, proteção contra abuso, gestão de prazos, auditoria, notificações e encaminhamento institucional. As métricas do protótipo são locais e não devem ser apresentadas como dados reais de participação.
+
+
+SONDAGENS (PROTÓTIPO):
+- A partir de participar/index.html, abre "Sondagens".
+- participar/sondagens/index.html lista sondagens abertas, futuras e encerradas; inclui pesquisa e filtro por tema/estado.
+- participar/sondagens/responder.html?id=... apresenta a pergunta, entidade promotora, prazo, metodologia e formulário de resposta.
+- participar/sondagens/resultados.html?id=... apresenta resultados depois do encerramento.
+- data.js contém sondagens de exemplo; lista.js, responder.js e resultados.js implementam a interação.
+- Uma resposta por sondagem fica guardada em localStorage neste navegador. Não existe autenticação nem recolha centralizada.
+- As entidades indicadas são fictícias. O exemplo de resultados encerrados é simulado e está assinalado como tal.
+- As respostas não são partilhadas entre cidadãos e não devem ser apresentadas como sondagem representativa.
+
+ANTES DE PUBLICAR SONDAGENS REAIS:
+É necessário backend e base de dados, autenticação/controlo de participação, regras contra respostas duplicadas, registos de auditoria, gestão de prazos, política de privacidade e identificação verificável da entidade promotora. A metodologia deve indicar o universo, modo de recolha, período, tipo de pergunta e limitações. Diferenciar sondagens voluntárias na plataforma de estudos de opinião com amostragem representativa e de votações oficiais.

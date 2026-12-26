@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b46">
+  <meta name="description" content="Agenda parlamentar dos Açores: calendário, trabalhos e oportunidades de participação cidadã.">
+  <title>Agenda | Participação Cidadã — Açores</title>
+  <link rel="stylesheet" href="agenda.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Participação Cidadã — início">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span><strong>Participação Cidadã</strong><small>AÇORES</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav">☰<span class="sr-only">Abrir menu</span></button>
+      <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="monitorizacao/index.html">Monitorização</a>
+        <a href="participar/index.html">Participar</a>
+        <a href="propor/index.html">Propor temas</a>
+        <a class="active" href="agenda.html" aria-current="page">Agenda</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <p class="eyebrow">TRANSPARÊNCIA · ATIVIDADE PARLAMENTAR</p>
+        <h1>Agenda dos Açores</h1>
+        <p class="hero-lead">Acompanha os trabalhos da Assembleia, consulta reuniões e encontra oportunidades para participar na vida pública da Região.</p>
+        <div class="hero-meta">
+          <span class="live-dot"></span><span id="syncLabel">A preparar ligação às fontes oficiais…</span>
+        </div>
+      </div>
+      <div class="hero-orb hero-orb-one"></div><div class="hero-orb hero-orb-two"></div>
+    </section>
+
+    <section class="container page-content">
+      <div class="summary-grid" aria-label="Resumo da agenda">
+        <article class="summary-card"><span class="summary-icon">▦</span><div><span class="summary-label">Próximos eventos</span><strong id="upcomingCount">—</strong></div></article>
+        <article class="summary-card"><span class="summary-icon">⌂</span><div><span class="summary-label">Reuniões parlamentares</span><strong id="meetingCount">—</strong></div></article>
+        <article class="summary-card"><span class="summary-icon">↻</span><div><span class="summary-label">Última atualização</span><strong id="updatedAt">—</strong></div></article>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow eyebrow-dark">CONSULTA E ACOMPANHAMENTO</p>
+          <h2>Explora a agenda</h2>
+          <p class="section-intro">A informação parlamentar é recolhida de páginas oficiais da ALRAA. Abre sempre a fonte original para confirmar alterações, documentos e detalhes.</p>
+        </div>
+        <button class="button button-secondary" id="refreshButton" type="button"><span aria-hidden="true">↻</span> Atualizar agora</button>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Secções da agenda">
+        <button class="tab active" role="tab" aria-selected="true" data-tab="calendar">Calendário</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="work">Trabalhos parlamentares</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="participation">Participação</button>
+      </div>
+
+      <section class="filter-panel" aria-label="Filtros da agenda">
+        <label class="search-field"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Pesquisar reunião, comissão ou tema…"></label>
+        <label class="select-field"><span>Tipo</span><select id="typeFilter"><option value="all">Todos os tipos</option><option value="plenário">Plenário</option><option value="comissão">Comissões</option><option value="presidência">Presidência</option><option value="outro">Outros</option></select></label>
+        <label class="select-field"><span>Período</span><select id="periodFilter"><option value="upcoming">Próximos</option><option value="all">Todos</option><option value="past">Anteriores</option></select></label>
+      </section>
+
+      <div class="source-notice" id="sourceNotice" role="status">
+        <span class="notice-symbol">i</span>
+        <p>A agenda é informativa. Em caso de divergência, prevalece a informação publicada pela Assembleia Legislativa da Região Autónoma dos Açores.</p>
+      </div>
+
+      <section id="calendarPanel" class="tab-panel" role="tabpanel">
+        <div class="panel-title-row"><div><h3>Eventos e reuniões</h3><p id="eventSummary">A carregar informação oficial…</p></div><a class="text-link" href="https://www.alra.pt/index.php/9-homepage-tabs/25-calendario" target="_blank" rel="noopener">Abrir calendário da ALRAA ↗</a></div>
+        <div id="eventsList" class="events-list"><div class="loading-card"><span class="spinner"></span>A consultar a agenda oficial…</div></div>
+      </section>
+
+      <section id="workPanel" class="tab-panel hidden" role="tabpanel">
+        <div class="panel-title-row"><div><h3>Documentos e trabalhos parlamentares</h3><p>Agendas de períodos legislativos, convocatórias e documentação disponibilizada pela Assembleia.</p></div><a class="text-link" href="https://www.alra.pt/index.php/destaques/248-agenda-parlamentar" target="_blank" rel="noopener">Agenda Parlamentar oficial ↗</a></div>
+        <div id="documentsList" class="documents-list"><div class="loading-card"><span class="spinner"></span>A procurar documentos oficiais…</div></div>
+      </section>
+
+      <section id="participationPanel" class="tab-panel hidden" role="tabpanel">
+        <div class="panel-title-row"><div><h3>Participa na vida pública</h3><p>Os acontecimentos parlamentares podem ser acompanhados pelas ferramentas de participação da plataforma.</p></div></div>
+        <div class="participation-grid">
+          <a class="participation-card" href="participar/perguntas.html"><span class="card-icon teal">?</span><strong>Perguntas aos deputados</strong><span>Coloca questões aos representantes e acompanha as respostas.</span><b>Participar →</b></a>
+          <a class="participation-card" href="participar/foruns/index.html"><span class="card-icon blue">☷</span><strong>Fóruns de discussão</strong><span>Debate assuntos regionais e partilha propostas com outros cidadãos.</span><b>Explorar fóruns →</b></a>
+          <a class="participation-card" href="participar/sondagens/index.html"><span class="card-icon gold">▤</span><strong>Sondagens</strong><span>Consulta e responde a sondagens publicadas na plataforma.</span><b>Ver sondagens →</b></a>
+          <a class="participation-card" href="propor/peticoes/index.html"><span class="card-icon violet">✎</span><strong>Petições</strong><span>Consulta petições e acompanha os mecanismos de participação coletiva.</span><b>Ver petições →</b></a>
+        </div>
+      </section>
+
+      <div class="source-footer">
+        <div><strong>Fontes oficiais</strong><span>Os dados apresentados identificam a página de origem e a hora em que foram recolhidos.</span></div>
+        <div class="source-links"><a href="https://www.alra.pt/index.php/9-homepage-tabs/25-calendario" target="_blank" rel="noopener">Calendário</a><a href="https://www.alra.pt/index.php/destaques/248-agenda-parlamentar" target="_blank" rel="noopener">Agenda Parlamentar</a><a href="https://www.alra.pt/index.php/destaques/1797-agenda-da-semana" target="_blank" rel="noopener">Agenda da Semana</a><a href="https://agenda.alra.pt/" target="_blank" rel="noopener">Agenda detalhada ↗</a></div>
+      </div>
+      <p class="error-message hidden" id="apiError" role="alert"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><div><strong>Participação Cidadã — Açores</strong><span>Informação, participação e transparência.</span></div><a href="index.html">Voltar ao início ↑</a></div></footer>
+  <script src="agenda.js" defer></script>
+</body>
+</html>

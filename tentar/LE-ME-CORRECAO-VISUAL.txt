@@ -1,0 +1,24 @@
+CORREÇÃO VISUAL — PLATAFORMA DE PARTICIPAÇÃO CIDADÃ
+
+O problema visível na página dos fóruns era a ordem de carregamento do Tailwind CSS.
+A configuração personalizada (cores navy, lagoon e sand) estava a ser declarada depois
+ do carregamento do CDN. Assim, classes como bg-navy-900 não eram geradas e texto branco
+ficava sobre um fundo claro.
+
+Correção aplicada:
+- A configuração tailwind.config foi movida para antes do script do CDN.
+- A alteração foi aplicada às páginas que usam as cores personalizadas: página inicial,
+  Participar, Perguntas aos Deputados e páginas dos Fóruns.
+- O conteúdo, os scripts de interação, os dados demonstrativos e a estrutura das páginas
+  foram mantidos.
+
+Instalação:
+1. Faça uma cópia de segurança do projeto atual.
+2. Extraia este ZIP.
+3. Substitua a pasta do projeto pela pasta plataforma-acores-corrigida (ou copie os ficheiros
+   mantendo a mesma estrutura).
+4. Mantenha o seu deputados.json na raiz, junto do index.html.
+5. Reabra o Live Server e faça uma atualização forçada do navegador (Ctrl+F5).
+
+Nota: as funções demonstrativas continuam a usar localStorage e não constituem ainda
+um sistema multiutilizador com backend.

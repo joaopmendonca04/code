@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b46">
+  <meta name="description" content="Consulta sinalizações públicas de problemas nos Açores e acompanha a sua evolução.">
+  <title>E-complaints | Monitorização — Participação Cidadã</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: {
+      navy: { 950:'#0b2035', 900:'#102b46', 800:'#173b5b', 700:'#205276' },
+      lagoon: { 700:'#087e80', 600:'#0a9895', 500:'#22aaa2', 100:'#dff5f1', 50:'#f0faf8' },
+      sand: { 500:'#d2a65a', 100:'#f5ead5', 50:'#fbf7ef' }
+    }, boxShadow: { soft:'0 12px 35px rgba(16, 43, 70, 0.08)', card:'0 5px 20px rgba(16, 43, 70, 0.06)' } } } };
+  </script>
+  <style>body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.hero-pattern{background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:22px 22px}</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+<header class="sticky top-0 z-40 border-b border-white/10 bg-navy-900 text-white shadow-lg">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+    <a href="../../index.html" class="leading-tight"><span class="block text-base font-extrabold sm:text-lg">Participação Cidadã</span><span class="block text-xs tracking-[.16em] text-slate-300">AÇORES</span></a>
+    <nav class="hidden items-center gap-6 lg:flex"><a href="../../index.html" class="text-sm text-slate-200 hover:text-white">Início</a><a href="../index.html" class="text-sm font-semibold text-teal-300">Monitorização</a><a href="../../participar/index.html" class="text-sm text-slate-200 hover:text-white">Participar</a><a href="../../propor/index.html" class="text-sm text-slate-200 hover:text-white">Propor temas</a><a href="../../agenda.html" class="text-sm text-slate-200 hover:text-white">Agenda</a></nav>
+    <a href="acompanhar.html" class="rounded-xl border border-white/20 px-3 py-2 text-sm font-semibold hover:bg-white/10">Acompanhar sinalização</a>
+  </div>
+</header>
+<main>
+  <section class="relative isolate overflow-hidden bg-navy-900 text-white"><div class="hero-pattern absolute inset-0 -z-10 opacity-40"></div><div class="absolute -right-32 -top-40 -z-10 h-[30rem] w-[30rem] rounded-full bg-lagoon-600/20 blur-3xl"></div>
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+      <p class="text-xs font-bold uppercase tracking-[.2em] text-lagoon-100">Pilar 1 · Monitorização · E-complaints</p>
+      <h1 class="mt-3 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">Sinaliza um problema. Ajuda a torná-lo visível.</h1>
+      <p class="mt-5 max-w-2xl text-base leading-7 text-slate-200">Comunica dificuldades nos serviços e na vida quotidiana dos Açores, acompanha a análise da equipa e consulta sinalizações públicas por tema e ilha.</p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row"><a href="criar.html" class="inline-flex items-center justify-center rounded-xl bg-lagoon-500 px-5 py-3 text-sm font-bold text-white shadow-lg hover:bg-lagoon-600">+ Sinalizar um problema</a><a href="acompanhar.html" class="inline-flex items-center justify-center rounded-xl border border-white/25 px-5 py-3 text-sm font-bold text-white hover:bg-white/10">Acompanhar uma sinalização</a></div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div class="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950"><strong>Nota importante:</strong> este é um canal de sinalização cívica da plataforma. Não substitui uma reclamação formal, uma participação de emergência ou os canais oficiais das entidades públicas. Em situações urgentes, contacta diretamente os serviços competentes. Não incluas nomes, contactos, números de identificação, dados de saúde ou outros dados pessoais de terceiros.</div>
+    <div class="mt-7 grid gap-4 sm:grid-cols-3">
+      <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-card"><p class="text-xs font-bold uppercase tracking-wide text-slate-500">Sinalizações públicas</p><p id="statTotal" class="mt-2 text-3xl font-extrabold text-navy-900">—</p><p class="mt-1 text-xs text-slate-500">Após revisão e autorização de publicação</p></article>
+      <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-card"><p class="text-xs font-bold uppercase tracking-wide text-slate-500">Ilhas representadas</p><p id="statIslands" class="mt-2 text-3xl font-extrabold text-navy-900">—</p><p class="mt-1 text-xs text-slate-500">Com pelo menos uma sinalização pública</p></article>
+      <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-card"><p class="text-xs font-bold uppercase tracking-wide text-slate-500">Última atualização</p><p id="statUpdated" class="mt-2 text-lg font-extrabold text-navy-900">—</p><p class="mt-1 text-xs text-slate-500">Estado consultado ao servidor</p></article>
+    </div>
+
+    <div class="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_290px]">
+      <section>
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"><div><p class="text-xs font-bold uppercase tracking-[.18em] text-lagoon-700">Vozes do território</p><h2 class="mt-1 text-2xl font-extrabold text-navy-900">Problemas sinalizados</h2><p class="mt-1 text-sm text-slate-600">Só são apresentados registos revistos pela equipa e cuja publicação anonimizada foi autorizada.</p></div><p id="resultCount" class="text-sm font-semibold text-slate-500" aria-live="polite"></p></div>
+        <div class="mt-5 grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-4">
+          <label class="block sm:col-span-2"><span class="mb-1 block text-xs font-bold text-slate-600">Pesquisar</span><input id="searchInput" type="search" placeholder="Ex.: transportes, acesso…" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm text-slate-800 outline-none focus:border-lagoon-600 focus:ring-2 focus:ring-lagoon-100"></label>
+          <label class="block"><span class="mb-1 block text-xs font-bold text-slate-600">Tema</span><select id="categoryFilter" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800"><option value="">Todos</option><option value="transportes">Transportes</option><option value="saude">Saúde</option><option value="educacao">Educação</option><option value="ambiente">Ambiente</option><option value="habitacao">Habitação</option><option value="servicos-publicos">Serviços públicos</option><option value="acessibilidade">Acessibilidade</option><option value="outro">Outro</option></select></label>
+          <label class="block"><span class="mb-1 block text-xs font-bold text-slate-600">Ilha</span><select id="islandFilter" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800"><option value="">Todas</option><option>Regional</option><option>Santa Maria</option><option>São Miguel</option><option>Terceira</option><option>Graciosa</option><option>São Jorge</option><option>Pico</option><option>Faial</option><option>Flores</option><option>Corvo</option></select></label>
+        </div>
+        <div id="complaintsList" class="mt-5 grid gap-4 md:grid-cols-2"><div class="rounded-2xl border border-slate-200 bg-white p-8 text-sm text-slate-500">A carregar sinalizações públicas…</div></div>
+        <div id="emptyState" class="mt-5 hidden rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center"><h3 class="font-bold text-navy-900">Ainda não existem sinalizações públicas nesta pesquisa.</h3><p class="mt-2 text-sm text-slate-600">Podes alterar os filtros ou ser a primeira pessoa a sinalizar um problema.</p><a href="criar.html" class="mt-4 inline-flex rounded-xl bg-lagoon-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-lagoon-700">Sinalizar um problema</a></div>
+        <p id="loadError" class="mt-5 hidden rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800" role="alert"></p>
+      </section>
+      <aside class="space-y-5">
+        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-card"><h3 class="font-extrabold text-navy-900">Sinalizações por ilha</h3><p class="mt-1 text-xs leading-5 text-slate-500">Contagem de registos públicos, agregada e sem localização exata.</p><div id="islandStats" class="mt-4 space-y-3"><p class="text-sm text-slate-500">A carregar…</p></div></section>
+        <section class="rounded-2xl bg-navy-900 p-5 text-white"><p class="text-xs font-bold uppercase tracking-wider text-lagoon-100">Tens um problema a reportar?</p><h3 class="mt-2 text-xl font-extrabold">A tua sinalização pode ajudar a identificar padrões.</h3><p class="mt-2 text-sm leading-6 text-slate-300">Descreve o que acontece, indica a ilha e acompanha a análise através de um código privado.</p><a href="criar.html" class="mt-5 inline-flex rounded-xl bg-lagoon-500 px-4 py-2.5 text-sm font-bold text-white hover:bg-lagoon-600">Começar sinalização</a></section>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer class="bg-navy-950 text-slate-300"><div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-8 text-sm sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8"><div><p class="font-bold text-white">Participação Cidadã — Açores</p><p class="mt-1 text-xs text-slate-400">Informação, participação e transparência.</p></div><a href="../../index.html" class="text-xs hover:text-white">Voltar ao início ↑</a></div></footer>
+<script src="app.js" defer></script>
+</body></html>

@@ -1,0 +1,25 @@
+MÓDULO DE PETIÇÕES — PARTICIPAÇÃO CIDADÃ AÇORES
+
+LOCALIZAÇÃO
+- propor/index.html: entrada da área Propor temas
+- propor/peticoes/index.html: explorar e filtrar petições
+- propor/peticoes/criar.html: criar um rascunho de petição
+- propor/peticoes/detalhe.html?id=<id>: consultar uma petição e testar o botão de assinatura
+- propor/peticoes/minhas-peticoes.html: ver rascunhos criados neste navegador
+- propor/iniciativas/index.html: informação introdutória sobre iniciativas legislativas de cidadãos
+- propor/peticoes/js/: dados e lógica JavaScript do protótipo
+
+COMO TESTAR
+1. Extrair o projeto completo.
+2. Abrir a pasta plataforma-acores no Visual Studio Code.
+3. Iniciar Live Server no index.html da raiz.
+4. Escolher Propor temas > Petições.
+5. Abrir uma petição de exemplo ou criar um novo rascunho.
+
+LIMITAÇÕES IMPORTANTES
+- Esta é uma demonstração frontend. Os dados são guardados no localStorage do navegador e não são partilhados entre pessoas.
+- As petições de exemplo e respetivos contadores são fictícios e estão identificados como demonstrativos.
+- O botão de assinatura apenas testa a interação local. Não recolhe identidade, não verifica elegibilidade e NÃO produz assinatura válida para efeitos legais.
+- O limiar 301 é apresentado como referência para a apreciação em Plenário. O contador de demonstração não atesta que esse número de subscritores válidos tenha sido atingido.
+- Antes de utilização pública são necessários backend, autenticação forte, verificação de elegibilidade e integridade, proteção de dados, prevenção de duplicados/fraude, moderação, gestão de prazos, auditoria e procedimento formal de submissão à entidade destinatária.
+- Rever juridicamente o fluxo de petições e os requisitos em vigor com a Assembleia Legislativa da Região Autónoma dos Açores antes do lançamento.

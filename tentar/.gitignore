@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.py[cod]
+backend/agenda_cache.json
+backend/refresh.log
+
+backend/complaints.sqlite

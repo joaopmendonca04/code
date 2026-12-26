@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: {
+      navy: { 950:'#0b2035', 900:'#102b46', 800:'#173b5b', 700:'#205276' },
+      lagoon: { 700:'#087e80', 600:'#0a9895', 500:'#22aaa2', 100:'#dff5f1', 50:'#f0faf8' },
+      sand: { 500:'#d2a65a', 100:'#f5ead5', 50:'#fbf7ef' }
+    }, boxShadow: { soft:'0 12px 35px rgba(16, 43, 70, 0.08)', card:'0 5px 20px rgba(16, 43, 70, 0.06)' } } } };
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Submete perguntas aos deputados da Assembleia Legislativa da Região Autónoma dos Açores e reúne o apoio de outros cidadãos.">
+  <meta name="theme-color" content="#102b46">
+  <title>Perguntas aos Deputados | Participação Cidadã — Açores</title>
+  
+  
+  <style>
+    body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .hero-pattern { background-image: radial-gradient(rgba(255,255,255,.12) 1px, transparent 1px); background-size:22px 22px; }
+    .meter-fill { transition: width .25s ease; }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition-duration:.01ms!important; animation-duration:.01ms!important; scroll-behavior:auto!important; } }
+  </style>
+  <script src="perguntas.js" defer></script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-navy-900 text-white shadow-lg shadow-navy-950/10">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <a href="../index.html" class="leading-tight" aria-label="Participação Cidadã — início">
+        <span class="block text-base font-extrabold tracking-tight sm:text-lg">Participação Cidadã</span>
+        <span class="block text-xs font-medium tracking-[.16em] text-slate-300">AÇORES</span>
+      </a>
+      <nav class="hidden items-center gap-6 lg:flex" aria-label="Navegação principal">
+        <a href="../index.html" class="text-sm font-medium text-slate-200 transition hover:text-white">Início</a>
+        <a href="../acompanhar/index.html" class="text-sm font-medium text-slate-200 transition hover:text-white">Acompanhar</a>
+        <a href="index.html" class="text-sm font-semibold text-teal-300" aria-current="page">Participar</a>
+        <a href="../propor/index.html" class="text-sm font-medium text-slate-200 transition hover:text-white">Propor temas</a>
+        <a href="../agenda.html" class="text-sm font-medium text-slate-200 transition hover:text-white">Agenda</a>
+      </nav>
+      <button id="menuToggle" type="button" class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 text-white transition hover:bg-white/10 lg:hidden" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <nav id="mobileMenu" class="hidden border-t border-white/10 bg-navy-950 px-4 py-3 lg:hidden" aria-label="Navegação móvel">
+      <div class="mx-auto flex max-w-7xl flex-col gap-1">
+        <a href="../index.html" class="rounded-lg px-3 py-2.5 text-sm text-slate-200 hover:bg-white/10">Início</a>
+        <a href="../acompanhar/index.html" class="rounded-lg px-3 py-2.5 text-sm text-slate-200 hover:bg-white/10">Acompanhar</a>
+        <a href="index.html" class="rounded-lg bg-white/10 px-3 py-2.5 text-sm font-semibold text-white">Participar</a>
+        <a href="../propor/index.html" class="rounded-lg px-3 py-2.5 text-sm text-slate-200 hover:bg-white/10">Propor temas</a>
+        <a href="../agenda.html" class="rounded-lg px-3 py-2.5 text-sm text-slate-200 hover:bg-white/10">Agenda</a>
+        <a href="../minha-area.html" class="mt-1 rounded-lg bg-lagoon-600 px-3 py-2.5 text-sm font-semibold text-white hover:bg-lagoon-700">A minha área</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="relative isolate overflow-hidden bg-navy-900 text-white">
+      <div class="hero-pattern absolute inset-0 -z-10 opacity-40"></div>
+      <div class="absolute -right-32 -top-40 -z-10 h-[34rem] w-[34rem] rounded-full bg-lagoon-600/20 blur-3xl"></div>
+      <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <a href="index.html" class="inline-flex items-center gap-2 text-sm font-semibold text-lagoon-100 transition hover:text-white">← Voltar a Participar</a>
+        <p class="mt-7 text-xs font-bold uppercase tracking-[.2em] text-lagoon-100">Perguntas aos deputados</p>
+        <h1 class="mt-3 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">Uma pergunta pode iniciar uma conversa.</h1>
+        <p class="mt-5 max-w-2xl text-base leading-7 text-slate-200">Escolhe um deputado, coloca a tua questão e reúne o apoio de outros dez cidadãos para a qualificar para encaminhamento.</p>
+        <div class="mt-7 flex flex-wrap gap-3 text-xs font-semibold">
+          <span class="rounded-full border border-white/20 bg-white/10 px-3 py-1.5">4 deputados em destaque por mês</span>
+          <span class="rounded-full border border-white/20 bg-white/10 px-3 py-1.5">10 apoios adicionais</span>
+          <span class="rounded-full border border-white/20 bg-white/10 px-3 py-1.5">Perguntas a qualquer deputado</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="mx-auto max-w-7xl space-y-10 px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+      <div id="prototypeNotice" class="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950" role="status">
+        <div class="flex gap-3"><span class="mt-0.5 text-lg" aria-hidden="true">ⓘ</span><div><strong>Protótipo de demonstração.</strong> As perguntas e os apoios ficam guardados apenas neste navegador. Ainda não existe autenticação de cidadãos nem envio real de perguntas aos deputados. Não introduzas dados pessoais ou sensíveis.</div></div>
+      </div>
+
+      <section aria-labelledby="deputiesHeading">
+        <div class="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[.18em] text-lagoon-700" id="cycleLabel">Ciclo mensal</p>
+            <h2 id="deputiesHeading" class="mt-1 text-2xl font-extrabold tracking-tight text-navy-900">Os deputados em destaque</h2>
+            <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Todos os deputados continuam disponíveis para receber perguntas. Estes quatro têm destaque especial durante o ciclo mensal.</p>
+          </div>
+          <a href="../acompanhar/index.html" class="inline-flex items-center gap-2 text-sm font-bold text-lagoon-700 hover:text-lagoon-600">Consultar todos os deputados →</a>
+        </div>
+        <div id="featuredDeputies" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-live="polite">
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-500">A carregar deputados…</div>
+        </div>
+        <p id="selectionMethod" class="mt-3 text-xs leading-5 text-slate-500">A seleção mensal é determinada automaticamente a partir da lista de deputados e procura distribuir o destaque por diferentes grupos partidários.</p>
+      </section>
+
+      <section class="grid gap-6 lg:grid-cols-[.85fr_1.15fr]">
+        <div class="rounded-3xl bg-navy-900 p-6 text-white shadow-soft sm:p-7">
+          <p class="text-xs font-bold uppercase tracking-[.18em] text-lagoon-100">Participa</p>
+          <h2 class="mt-2 text-2xl font-extrabold">Tens uma pergunta?</h2>
+          <p class="mt-2 text-sm leading-6 text-slate-200">Podes dirigir a tua pergunta a um dos quatro deputados em destaque ou a qualquer outro deputado da Assembleia.</p>
+          <button id="showQuestionForm" type="button" class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-lagoon-500 px-5 py-3.5 text-sm font-extrabold text-navy-950 transition hover:bg-lagoon-400">＋ Submeter uma pergunta</button>
+          <div class="mt-6 border-t border-white/15 pt-5">
+            <p class="text-sm font-bold">Como chega ao deputado?</p>
+            <ol class="mt-3 space-y-3 text-sm text-slate-200">
+              <li class="flex gap-3"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-bold text-lagoon-100">1</span><span>Submete a pergunta e escolhe o destinatário.</span></li>
+              <li class="flex gap-3"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-bold text-lagoon-100">2</span><span>Dez outros cidadãos apoiam a pergunta.</span></li>
+              <li class="flex gap-3"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-bold text-lagoon-100">3</span><span>A pergunta fica qualificada para encaminhamento.</span></li>
+            </ol>
+          </div>
+        </div>
+
+        <div id="questionFormPanel" class="hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-card sm:p-7">
+          <div class="flex items-start justify-between gap-4">
+            <div><p class="text-xs font-bold uppercase tracking-[.18em] text-lagoon-700">Nova pergunta</p><h2 class="mt-1 text-xl font-extrabold text-navy-900">Escreve a tua questão</h2></div>
+            <button id="hideQuestionForm" type="button" class="rounded-lg px-3 py-1.5 text-sm font-semibold text-slate-500 hover:bg-slate-100" aria-label="Fechar formulário">✕</button>
+          </div>
+          <form id="questionForm" class="mt-5 space-y-4">
+            <div>
+              <label for="deputySelect" class="mb-1.5 block text-sm font-bold text-slate-700">A que deputado queres dirigir a pergunta?</label>
+              <select id="deputySelect" name="deputyId" required class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-800 outline-none transition focus:border-lagoon-600 focus:ring-4 focus:ring-lagoon-100">
+                <option value="">A carregar deputados…</option>
+              </select>
+            </div>
+            <div>
+              <label for="topicSelect" class="mb-1.5 block text-sm font-bold text-slate-700">Tema</label>
+              <select id="topicSelect" name="topic" required class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-800 outline-none transition focus:border-lagoon-600 focus:ring-4 focus:ring-lagoon-100">
+                <option value="">Seleciona um tema</option>
+                <option>Saúde</option><option>Educação</option><option>Transportes</option><option>Habitação</option><option>Economia e emprego</option><option>Ambiente e energia</option><option>Agricultura e pescas</option><option>Coesão entre ilhas</option><option>Juventude</option><option>Outro</option>
+              </select>
+            </div>
+            <div>
+              <div class="mb-1.5 flex items-center justify-between gap-3"><label for="questionText" class="block text-sm font-bold text-slate-700">A tua pergunta</label><span id="characterCount" class="text-xs text-slate-500">0/500</span></div>
+              <textarea id="questionText" name="text" required minlength="20" maxlength="500" rows="5" placeholder="Formula uma pergunta clara, concreta e respeitosa…" class="w-full resize-y rounded-xl border border-slate-300 px-3.5 py-3 text-sm leading-6 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-lagoon-600 focus:ring-4 focus:ring-lagoon-100"></textarea>
+              <p class="mt-1.5 text-xs leading-5 text-slate-500">Entre 20 e 500 caracteres. Não incluas nomes, contactos ou outros dados pessoais de terceiros.</p>
+            </div>
+            <div id="formMessage" class="hidden rounded-xl p-3 text-sm leading-5" role="alert"></div>
+            <div class="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+              <button id="cancelQuestion" type="button" class="rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-700 transition hover:bg-slate-50">Cancelar</button>
+              <button type="submit" class="rounded-xl bg-lagoon-600 px-5 py-3 text-sm font-extrabold text-white transition hover:bg-lagoon-700">Publicar pergunta</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section aria-labelledby="communityQuestionsHeading">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[.18em] text-lagoon-700">Vozes da comunidade</p>
+            <h2 id="communityQuestionsHeading" class="mt-1 text-2xl font-extrabold tracking-tight text-navy-900">Perguntas da comunidade</h2>
+            <p class="mt-2 text-sm leading-6 text-slate-600">Apoia as perguntas que consideras importantes. Cada pessoa pode apoiar uma vez cada pergunta; o autor não pode apoiar a própria pergunta.</p>
+          </div>
+          <div class="grid grid-cols-3 gap-2 sm:min-w-[360px]">
+            <div class="rounded-xl border border-slate-200 bg-white p-3 text-center"><p id="totalQuestions" class="text-2xl font-extrabold text-navy-900">0</p><p class="text-[11px] font-semibold text-slate-500">Perguntas</p></div>
+            <div class="rounded-xl border border-slate-200 bg-white p-3 text-center"><p id="votingQuestions" class="text-2xl font-extrabold text-navy-900">0</p><p class="text-[11px] font-semibold text-slate-500">Em votação</p></div>
+            <div class="rounded-xl border border-slate-200 bg-white p-3 text-center"><p id="qualifiedQuestions" class="text-2xl font-extrabold text-navy-900">0</p><p class="text-[11px] font-semibold text-slate-500">Qualificadas</p></div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-col gap-3 border-b border-slate-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar perguntas">
+            <button type="button" data-filter="all" class="filterButton rounded-full bg-navy-900 px-4 py-2 text-xs font-bold text-white">Todas</button>
+            <button type="button" data-filter="voting" class="filterButton rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100">Em votação</button>
+            <button type="button" data-filter="qualified" class="filterButton rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100">10 apoios atingidos</button>
+            <button type="button" data-filter="answered" class="filterButton rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100">Respondidas</button>
+          </div>
+          <label class="sr-only" for="questionSearch">Pesquisar perguntas</label>
+          <input id="questionSearch" type="search" placeholder="Pesquisar perguntas…" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-lagoon-600 focus:ring-4 focus:ring-lagoon-100 sm:max-w-xs">
+        </div>
+        <div id="questionsList" class="mt-5 grid gap-4" aria-live="polite">
+          <div class="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">A preparar a lista de perguntas…</div>
+        </div>
+      </section>
+
+      <section class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+        <h2 class="font-extrabold text-navy-900">Como funciona o apoio?</h2>
+        <div class="mt-3 grid gap-4 text-sm leading-6 text-slate-600 md:grid-cols-3">
+          <p><strong class="text-slate-800">Dez apoios adicionais.</strong> O cidadão que criou a pergunta não conta para os dez apoios necessários.</p>
+          <p><strong class="text-slate-800">Uma pessoa, um apoio.</strong> Cada cidadão autenticado poderá apoiar uma vez cada pergunta. Esta regra ainda não pode ser verificada neste protótipo.</p>
+          <p><strong class="text-slate-800">Transparência.</strong> Atingir dez apoios qualifica a pergunta para encaminhamento; não significa que o deputado já a recebeu ou que seja obrigado a responder.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="bg-navy-950 text-slate-300">
+    <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 text-sm sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+      <div><p class="font-bold text-white">Participação Cidadã — Açores</p><p class="mt-1 text-xs text-slate-400">Perguntas públicas e participação cívica.</p></div>
+      <div class="flex flex-wrap gap-5 text-xs"><a href="../index.html" class="hover:text-white">Início</a><a href="../acompanhar/index.html" class="hover:text-white">Deputados e comissões</a><a href="index.html" class="hover:text-white">Participar</a></div>
+    </div>
+  </footer>
+</body>
+</html>

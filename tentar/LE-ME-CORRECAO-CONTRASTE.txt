@@ -1,0 +1,23 @@
+CORRECAO DE CONTRASTE — PARTICIPACAO CIDADA ACORES
+
+O problema visual acontecia porque a configuracao personalizada do Tailwind
+(tailwind.config) era executada antes de carregar o script CDN do Tailwind.
+Assim, as classes personalizadas bg-navy-900, text-lagoon-300, etc. nao eram
+criadas. O fundo escuro nao aparecia e o texto branco ficava invisivel.
+
+CORRECAO APLICADA
+- Em todas as paginas HTML com configuracao personalizada, o script CDN do
+  Tailwind carrega primeiro e tailwind.config e definido imediatamente depois.
+- Foram preservados os restantes conteudos, scripts e funcionalidades.
+
+INSTALACAO
+1. Faz uma copia de seguranca da pasta atual.
+2. Extrai este ZIP.
+3. Copia os ficheiros da pasta plataforma-acores-contraste-corrigido para a
+   pasta do teu projeto, substituindo os ficheiros existentes.
+4. Mantem o ficheiro deputados.json na raiz do projeto, ao lado de index.html.
+5. Inicia o Live Server e faz Ctrl+F5 no navegador.
+
+NOTA
+As paginas usam Tailwind CSS atraves de https://cdn.tailwindcss.com, pelo que
+precisam de ligacao a Internet para carregar os estilos Tailwind.

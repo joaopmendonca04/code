@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{navy:{950:'#0b2035',900:'#102b46',800:'#173b5b',700:'#205276'},lagoon:{700:'#087e80',600:'#0a9895',500:'#22aaa2',100:'#dff5f1',50:'#f0faf8'}}}}};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Consulta a síntese e os resultados de um fórum de discussão.">
+  <meta name="theme-color" content="#102b46">
+  <title>Resultados do Fórum | Participação Cidadã — Açores</title>
+  
+  
+  <style>body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}</style>
+  <script src="data.js" defer></script>
+  <script src="resultados.js" defer></script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+  <header class="border-b border-white/10 bg-navy-900 text-white"><div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8"><a href="../../index.html" class="leading-tight"><span class="block text-base font-extrabold">Participação Cidadã</span><span class="block text-xs tracking-[.16em] text-slate-300">AÇORES</span></a><a href="index.html" class="text-sm font-bold text-teal-300 hover:text-white">← Todos os fóruns</a></div></header>
+  <main class="mx-auto max-w-5xl space-y-7 px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+    <div class="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950"><strong>Nota metodológica.</strong> Esta página apresenta uma síntese descritiva dos contributos guardados no protótipo. Não representa uma sondagem, uma amostra representativa da população ou necessariamente um consenso.</div>
+    <section id="resultsHeader" class="rounded-3xl bg-navy-900 p-6 text-white shadow-soft sm:p-8"><p class="text-sm text-slate-300">A carregar resultados…</p></section>
+    <section class="grid gap-4 sm:grid-cols-3"><article class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-xs font-bold uppercase tracking-wider text-slate-500">Participantes</p><p id="participantsResult" class="mt-2 text-3xl font-extrabold text-navy-900">—</p></article><article class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-xs font-bold uppercase tracking-wider text-slate-500">Contributos</p><p id="contributionsResult" class="mt-2 text-3xl font-extrabold text-navy-900">—</p></article><article class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-xs font-bold uppercase tracking-wider text-slate-500">Reações</p><p id="reactionsResult" class="mt-2 text-3xl font-extrabold text-navy-900">—</p></article></section>
+    <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-card sm:p-8"><p class="text-xs font-bold uppercase tracking-[.18em] text-lagoon-700">Participação</p><h2 class="mt-1 text-xl font-extrabold text-navy-900">Tipos de contributo</h2><p class="mt-2 text-sm text-slate-600">Distribuição dos contributos publicados no fórum.</p><div id="typeBreakdown" class="mt-5 space-y-4"></div></section>
+    <section class="grid gap-6 lg:grid-cols-2"><div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-card"><p class="text-xs font-bold uppercase tracking-[.18em] text-lagoon-700">Dimensão territorial</p><h2 class="mt-1 text-xl font-extrabold text-navy-900">Ilhas mencionadas</h2><div id="islandBreakdown" class="mt-5 space-y-3"></div></div><div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-card"><p class="text-xs font-bold uppercase tracking-[.18em] text-lagoon-700">Ideias apresentadas</p><h2 class="mt-1 text-xl font-extrabold text-navy-900">Propostas de solução</h2><div id="proposalList" class="mt-4 space-y-3"></div></div></section>
+    <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-card sm:p-8"><p class="text-xs font-bold uppercase tracking-[.18em] text-lagoon-700">Consulta pública</p><h2 class="mt-1 text-xl font-extrabold text-navy-900">Contributos do debate</h2><p class="mt-2 text-sm leading-6 text-slate-600">Os contributos permanecem acessíveis para consulta. A síntese automática organiza informação, mas não substitui uma análise editorial ou uma resposta institucional.</p><div id="allContributions" class="mt-5 space-y-3"></div></section>
+    <div class="flex flex-wrap gap-3"><a id="backToForum" href="index.html" class="rounded-xl bg-navy-900 px-5 py-3 text-sm font-bold text-white hover:bg-navy-800">Voltar ao fórum</a><a href="index.html" class="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 hover:bg-slate-100">Explorar outros fóruns</a></div>
+  </main>
+  <footer class="mt-12 bg-navy-950 text-slate-300"><div class="mx-auto max-w-7xl px-4 py-8 text-xs sm:px-6 lg:px-8">Participação Cidadã — Açores · Síntese demonstrativa do protótipo</div></footer>
+</body>
+</html>
